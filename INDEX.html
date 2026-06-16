@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Material App</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background: #f4f6f8;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #0078D4;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        th {
+            background: #0078D4;
+            color: white;
+        }
+
+        .delete-btn {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Material Master App</h1>
+
+        <input type="text" id="material" placeholder="Material Name">
+        <input type="text" id="grade" placeholder="Grade">
+        <input type="text" id="supplier" placeholder="Supplier">
+        <button onclick="addData()">Add</button>
+
+        <table id="table">
+            <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Grade</th>
+                    <th>Supplier</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+
+        let data = JSON.parse(localStorage.getItem("materials")) || [];
+
+        function render() {
+            let tbody = document.querySelector("tbody");
+            tbody.innerHTML = "";
+
+            data.forEach((item, index) => {
+                tbody.innerHTML += `
+            <tr>
+                <td>${item.material}</td>
+                <td>${item.grade}</td>
+                <td>${item.supplier}</td>
+                <td><button class="delete-btn" onclick="deleteData(${index})">Delete</button></td>
+            </tr>
+        `;
+            });
+        }
+
+        function addData() {
+            let material = document.getElementById("material").value;
+            let grade = document.getElementById("grade").value;
+            let supplier = document.getElementById("supplier").value;
+
+            if (!material) {
+                alert("Material required");
+                return;
+            }
+
+            data.push({ material, grade, supplier });
+
+            localStorage.setItem("materials", JSON.stringify(data));
+
+            document.getElementById("material").value = "";
+            document.getElementById("grade").value = "";
+            document.getElementById("supplier").value = "";
+
+            render();
+        }
+
+        function deleteData(index) {
+            data.splice(index, 1);
+            localStorage.setItem("materials", JSON.stringify(data));
+            render();
+        }
+
+        render();
+
+    </script>
+
+</body>
+
+</html>
